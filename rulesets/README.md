@@ -30,7 +30,7 @@ Název povinné kontroly je název jobu, u volaného workflow `<job volajícího
 
 ## Větve PR
 
-Větev PR proto může být na GitHubu přepsaná: před pokračováním v práci na existující větvi
+Větev PR může být na GitHubu přepsaná: před pokračováním v práci na existující větvi
 vždy nejdřív `git fetch origin` a `git status -sb`. Pokud se lokální větev rozešla s
 `origin/<větev>`, nemerguj je; přenes svoje lokální commity na `origin/<větev>` (rebase).
 
