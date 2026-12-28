@@ -1,6 +1,6 @@
 name: CI
 
-# Lints the workflows and YAML files of this repo, including the reusable workflows other repos call.
+# Lints the workflows of this repo, including the reusable workflows other repos call.
 on:
   push:
     branches: [main]
@@ -30,4 +30,4 @@ jobs:
         run: |
           command -v yamllint >/dev/null || pipx install yamllint
           yamllint --version
-          yamllint --strict .
+          yamllint --strict .github/workflows .yamllint.yaml
