@@ -12,7 +12,6 @@ merge (jen squash, mazání větve po merge).
 
 | Soubor | Pravidla | Repo (ID rulesetu) |
 | --- | --- | --- |
-| `all-branches.json` | **All branches protection:** na žádné větvi nejde force push (`non_fast_forward` na `~ALL`). | consumption-api (30746935), consumption-web (15891622), .github (30747244) |
 | `api-main.json` | **Main branch protection** pro consumption-api: viz společná pravidla níže, povinné kontroly `Test + Lint + Static Analysis`, `Docker Build Test`, `pr / PR title + labels`, `actionlint`. | consumption-api (30746934) |
 | `web-main.json` | **Main branch protection** pro consumption-web: povinné kontroly `Lint + Typy + Testy + Build`, `E2E (Playwright)`, `Docker Build Test`, `pr / PR title + labels`, `actionlint`. | consumption-web (15891591) |
 | `dotgithub-main.json` | **Main branch protection** pro .github: povinné kontroly `actionlint`, `yamllint`, `pr / PR title + labels` (sdílená kontrola volaná z vlastního `pr-checks.yml`). | .github (30747243) |
@@ -28,6 +27,12 @@ Společná pravidla všech „Main branch protection“ (výchozí větev `main`
 
 Název povinné kontroly je název jobu, u volaného workflow `<job volajícího> / <job workflow>`
 (např. `pr / PR title + labels`).
+
+## Větve PR
+
+Větev PR může být na GitHubu přepsaná: před pokračováním v práci na existující větvi
+vždy nejdřív `git fetch origin` a `git status -sb`. Pokud se lokální větev rozešla s
+`origin/<větev>`, nemerguj je; přenes svoje lokální commity na `origin/<větev>` (rebase).
 
 ## Příkazy
 
@@ -46,11 +51,10 @@ gh api -X POST repos/$R/consumption-api/rulesets --input rulesets/api-main.json 
 gh api -X PUT repos/$R/consumption-api/rulesets/30746934 --input rulesets/api-main.json -q .id
 gh api -X PUT repos/$R/consumption-web/rulesets/15891591 --input rulesets/web-main.json -q .id
 gh api -X PUT repos/$R/.github/rulesets/30747243 --input rulesets/dotgithub-main.json -q .id
-gh api -X PUT repos/$R/<repo>/rulesets/<id all-branches> --input rulesets/all-branches.json -q .id
 
 # Kontrola: pravidla, která na main opravdu platí
 gh api repos/$R/consumption-api/rules/branches/main -q '[.[].type] | join(",")'
-# deletion,non_fast_forward,pull_request,required_status_checks (+ non_fast_forward z all-branches)
+# deletion,non_fast_forward,pull_request,required_status_checks
 
 # Povinné kontroly v rulesetu
 gh api repos/$R/consumption-api/rulesets/30746934 \
