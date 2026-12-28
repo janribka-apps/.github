@@ -30,8 +30,6 @@ Název povinné kontroly je název jobu, u volaného workflow `<job volajícího
 
 ## Větve PR
 
-Ostatní větve chráněné nejsou, takže větve PR jde aktualizovat rebasem a pushnout s
-`--force-with-lease` (ruleset „All branches protection“ byl kvůli tomu 2026-12-29 smazán).
 Větev PR proto může být na GitHubu přepsaná: před pokračováním v práci na existující větvi
 vždy nejdřív `git fetch origin` a `git status -sb`. Pokud se lokální větev rozešla s
 `origin/<větev>`, nemerguj je; přenes svoje lokální commity na `origin/<větev>` (rebase).
