@@ -1,0 +1,16 @@
+name: PR title + labels (self)
+
+# Runs the shared check on this repo's own PRs. It calls the reusable workflow from the same commit
+# (./ path, not @v1), so a PR that changes pr-title-labels.yml is checked by its own new version.
+# This repo has no oblast: labels.
+on:
+  pull_request:
+    branches: [main]
+    types: [opened, edited, reopened, synchronize, labeled, unlabeled]
+
+permissions:
+  pull-requests: write
+
+jobs:
+  pr:
+    uses: ./.github/workflows/pr-title-labels.yml
