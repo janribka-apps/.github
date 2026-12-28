@@ -1,0 +1,27 @@
+name: CI
+
+# Lints the workflows and YAML files of this repo, including the reusable workflows other repos call.
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  lint:
+    name: actionlint + yamllint
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: actionlint
+        run: |
+          bash <(curl -sSfL https://raw.githubusercontent.com/rhysd/actionlint/v1.7.7/scripts/download-actionlint.bash) 1.7.7
+          ./actionlint -color
+      - name: yamllint
+        run: |
+          command -v yamllint >/dev/null || pipx install yamllint
+          yamllint --version
+          yamllint --strict .

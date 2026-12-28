@@ -1,0 +1,11 @@
+extends: default
+
+rules:
+  # Long lines are normal in templates and workflow scripts.
+  line-length: disable
+  document-start: disable
+  # "on:" is the workflow trigger key, not a boolean.
+  truthy:
+    check-keys: false
+  comments:
+    min-spaces-from-content: 1
