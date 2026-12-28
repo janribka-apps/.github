@@ -15,7 +15,7 @@ merge (jen squash, mazání větve po merge).
 | `all-branches.json` | **All branches protection:** na žádné větvi nejde force push (`non_fast_forward` na `~ALL`). | consumption-api (30746935), consumption-web (15891622), .github (30747244) |
 | `api-main.json` | **Main branch protection** pro consumption-api: viz společná pravidla níže, povinné kontroly `Test + Lint + Static Analysis`, `Docker Build Test`, `pr / PR title + labels`, `actionlint`. | consumption-api (30746934) |
 | `web-main.json` | **Main branch protection** pro consumption-web: povinné kontroly `Lint + Typy + Testy + Build`, `E2E (Playwright)`, `Docker Build Test`, `pr / PR title + labels`, `actionlint`. | consumption-web (15891591) |
-| `dotgithub-main.json` | **Main branch protection** pro .github: povinné kontroly `actionlint`, `yamllint`. | .github (30747243) |
+| `dotgithub-main.json` | **Main branch protection** pro .github: povinné kontroly `actionlint`, `yamllint`, `pr / PR title + labels` (sdílená kontrola volaná z vlastního `pr-checks.yml`). | .github (30747243) |
 
 Společná pravidla všech „Main branch protection“ (výchozí větev `main`):
 
