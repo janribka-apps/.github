@@ -1,0 +1,51 @@
+name: Issue closed label
+
+# Reusable workflow, called from every repo of the org and pinned to a version tag (e.g. @v2), so a change here
+# reaches the repos only when their caller is moved to a new tag.
+# Sets stav:hotovo on an issue closed as completed and removes its other stav: labels. Issues closed as
+# "not planned" or "duplicate" are left alone. The issue is read live from the API, never from the event payload,
+# so a run that finishes late can't label an issue that was reopened in the meantime.
+#
+# Caller (the caller must grant issues: write):
+#   on:
+#     issues:
+#       types: [closed]
+#   permissions:
+#     issues: write
+#   jobs:
+#     issue:
+#       uses: janribka-apps/.github/.github/workflows/issue-closed-label.yml@v2
+
+on:
+  workflow_call:
+
+jobs:
+  label:
+    name: Issue closed label
+    runs-on: ubuntu-latest
+    permissions:
+      issues: write
+    steps:
+      - uses: actions/github-script@v8
+        with:
+          script: |
+            const DONE = 'stav:hotovo';
+            const issue = { ...context.repo, issue_number: context.payload.issue.number };
+
+            const { data } = await github.rest.issues.get(issue);
+            if (data.state !== 'closed' || data.state_reason !== 'completed') {
+              core.info(`Nothing to do: state ${data.state}, reason ${data.state_reason}.`);
+              return;
+            }
+
+            const current = data.labels.map((l) => l.name);
+            // Add first, so the issue is never left without a stav: label.
+            if (!current.includes(DONE)) await github.rest.issues.addLabels({ ...issue, labels: [DONE] });
+            for (const name of current.filter((n) => n.startsWith('stav:') && n !== DONE)) {
+              try {
+                await github.rest.issues.removeLabel({ ...issue, name });
+              } catch (error) {
+                // 404: somebody removed the label by hand in the meantime.
+                if (error.status !== 404) throw error;
+              }
+            }
