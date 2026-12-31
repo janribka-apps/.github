@@ -1,0 +1,14 @@
+name: Issue closed label (self)
+
+# Runs the shared workflow on this repo's own issues. It calls the version from main (./ path, not a tag),
+# so a change can be tried here before it gets a new tag.
+on:
+  issues:
+    types: [closed]
+
+permissions:
+  issues: write
+
+jobs:
+  issue:
+    uses: ./.github/workflows/issue-closed-label.yml
